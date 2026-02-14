@@ -3,29 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>lucas, My virtual assistant</title>
+    <title>Lucas | Virtual Assistant</title>
     <link rel="shortcut icon" href="logo.jpg" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigation bar removed as requested -->
+    <div class="main-container">
+        <div class="glass-card">
+            <div class="logo-wrapper">
+                <img src="logo.jpg" alt="logo" id="logo">
+            </div>
+            <h1>I'm <span id="name">Lucas</span><br>Your <span id="va">Virtual Assistant</span></h1>
 
-    <img src="logo.jpg" alt="logo" id="logo">
-    <h1>I'm <span id="name">lucas</span>, Your <span id="va">Virtual Assistant</span></h1>
-    <img src="voice.gif" alt="voice" id="voice">
-    <button id="btn"><img src="mic.svg" alt="mic"><span id="content"> Click here to talk to me</span></button>
+            <div class="status-container">
+                <span id="status">Ready to help</span>
+            </div>
 
-    <div class="search-container" style="color: white;">
-        <input type="text" id="search-bar" class="search-bar" placeholder="Search..." style="color: white;">
-        <button id="search-btn" class="search-btn" onclick="window.open('https://www.bing.com/search?q=' + document.getElementById('search-bar').value)">
-            &#128269;
-        </button>
+            <div class="interaction-area">
+                <img src="voice.gif" alt="voice" id="voice">
+                <button id="btn">
+                    <img src="mic.svg" alt="mic">
+                    <span id="content">Click here to talk to me</span>
+                </button>
+            </div>
+
+            <div class="search-container">
+                <input type="text" id="search-bar" class="search-bar" placeholder="Type a message or search...">
+                <button id="search-btn" class="search-btn">
+                    &#128269;
+                </button>
+            </div>
+        </div>
     </div>
-    <div class="search-results"></div>
-    <ul id="search-results-list"></ul>
 
     <script src="script.js"></script>
 </body>
 </html>
-
-

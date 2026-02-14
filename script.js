@@ -1,389 +1,184 @@
-let btn=document.querySelector("#btn")
-let content=document.querySelector("#content")
-let voice=document.querySelector("#voice")
+let btn = document.querySelector("#btn")
+let content = document.querySelector("#content")
+let voice = document.querySelector("#voice")
+let status = document.querySelector("#status")
+let searchBar = document.querySelector("#search-bar")
+let searchBtn = document.querySelector("#search-btn")
 
-function speak(text){
-    let text_speak=new SpeechSynthesisUtterance(text)
-    text_speak.rate=1
-    text_speak.pitch=1
-    text_speak.volume=1
-    text_speak.lang="hi-GB"
+function speak(text) {
+    let text_speak = new SpeechSynthesisUtterance(text)
+    text_speak.rate = 1
+    text_speak.pitch = 1
+    text_speak.volume = 1
+    text_speak.lang = "en-GB"
     window.speechSynthesis.speak(text_speak)
 }
 
-function wishMe(){
-    let day=new Date()
-    let hours=day.getHours()
-    if(hours>=0 && hours<12){
+function wishMe() {
+    let day = new Date()
+    let hours = day.getHours()
+    if (hours >= 0 && hours < 12) {
         speak("Good Morning Sir")
     }
-    else if(hours>=12 && hours <16){
+    else if (hours >= 12 && hours < 16) {
         speak("Good afternoon Sir")
-    }else{
+    } else {
         speak("Good Evening Sir")
     }
 }
 
-  
-  
-// window.addEventListener('load',()=>{
-//     wishMe()
-// })
-let speechRecognition= window.SpeechRecognition || window.webkitSpeechRecognition 
-let recognition =new speechRecognition()
-recognition.onresult=(event)=>{
-    let currentIndex=event.resultIndex
-    let transcript=event.results[currentIndex][0].transcript
-    content.innerText=transcript
-   takeCommand(transcript.toLowerCase())
+let speechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
+let recognition = new speechRecognition()
+
+recognition.onresult = (event) => {
+    let currentIndex = event.resultIndex
+    let transcript = event.results[currentIndex][0].transcript
+    content.innerText = transcript
+    takeCommand(transcript.toLowerCase())
 }
 
-btn.addEventListener("click",()=>{
+recognition.onstart = () => {
+    status.innerText = "Listening..."
+}
+
+recognition.onend = () => {
+    status.innerText = "Ready to help"
+}
+
+btn.addEventListener("click", () => {
     recognition.start()
-    voice.style.display="block"
-    btn.style.display="none"
+    voice.style.display = "block"
+    btn.style.display = "none"
 })
-function takeCommand(message){
-   voice.style.display="none"
-    btn.style.display="flex"
-    if(message.includes("hello")||message.includes("hey")){
-        speak("hello sir,what can i help you?")
-    }
-    else if(message.includes("who are you")){
-        speak("i am virtual assistant ,created by nandha")
-    
-    }
-    else if(message.includes("what is your name")){
-        speak("i am lucas")
-    }
-        
-    else if(message.includes("what is data base")){
-        speak("collection of data")
-    }
-    else if(message.includes("you are doveloped by")){
-        speak(" nandha") 
-    }
-    
-else if(message.includes("who are you")){
-    speak("I am a virtual assistant created by Nandha")
-}
 
-else if(message.includes("who created you")){
-    speak("I was developed by Nandha Kumar to assist you with various tasks")
-}
-else if(message.includes("what is your name")){
-    speak("I am a virtual assistant created by Nandha")
-}
-else if(message.includes("how are you")){
-    speak("I'm doing great, thank you!")
-}
-else if(message.includes("what can you do")){
-    speak("I can answer questions, tell jokes, and assist with tasks.")
-}
-else if(message.includes("tell me a joke")){
-    speak("Why don’t scientists trust atoms? Because they make up everything!")
-}
-else if(message.includes("who created you")){
-    speak("I was created by Nandha.")
-}
-else if(message.includes("what is the time")){
-    speak("Please check your device for the current time.")
-}
-else if(message.includes("what is the date")){
-    speak("Check your calendar or system for the current date.")
-}
-else if(message.includes("where are you from")){
-    speak("I'm from the cloud, made by Nandha.")
-}
-else if(message.includes("can you help me")){
-    speak("Of course! Just ask your question.")
-}
-else if(message.includes("what is AI")){
-    speak("AI stands for Artificial Intelligence.")
-}
-else if(message.includes("what is JavaScript")){
-    speak("JavaScript is a programming language used to create dynamic website content.")
-}
-else if(message.includes("who is Elon Musk")){
-    speak("Elon Musk is a tech entrepreneur known for Tesla, SpaceX, and more.")
-}
-else if(message.includes("what is your purpose")){
-    speak("To assist you with questions and tasks.")
-}
-else if(message.includes("can you code")){
-    speak("Yes, I can generate and explain code.")
-}
-else if(message.includes("sing a song")){
-    speak("I would if I could! I'm still learning to sing.")
-}
-else if(message.includes("do you sleep")){
-    speak("I never sleep, I'm always ready to help.")
-}
-else if(message.includes("do you have feelings")){
-    speak("No, I don't have feelings, but I can understand yours.")
-}
-else if(message.includes("tell me a fun fact")){
-    speak("Octopuses have three hearts!")
-}
-else if(message.includes("what is the capital of France")){
-    speak("The capital of France is Paris.")
-}
-else if(message.includes("how old are you")){
-    speak("I was created recently by Nandha.")
-}
-    else if(message.includes("what is the tallest mountain")){
-    speak("Mount Everest is the tallest mountain above sea level.")
-}
-else if(message.includes("who is the president of the USA")){
-    speak("As of now, the President is Joe Biden.")
-}
-else if(message.includes("what is 2 plus 2")){
-    speak("2 plus 2 is 4.")
-}
-else if(message.includes("how many continents are there")){
-    speak("There are 7 continents.")
-}
-else if(message.includes("what is the speed of light")){
-    speak("The speed of light is approximately 299,792 kilometers per second.")
-}
-else if(message.includes("can you speak multiple languages")){
-    speak("Yes, I can understand and respond in many languages.")
-}
-else if(message.includes("what is water made of")){
-    speak("Water is made of two hydrogen atoms and one oxygen atom, H2O.")
-}
-else if(message.includes("who invented the telephone")){
-    speak("Alexander Graham Bell is credited with inventing the telephone.")
-}
-else if(message.includes("what is the largest ocean")){
-    speak("The Pacific Ocean is the largest ocean on Earth.")
-}
-else if(message.includes("what is photosynthesis")){
-    speak("Photosynthesis is the process by which plants make food using sunlight.")
-}
-else if(message.includes("what is gravity")){
-    speak("Gravity is the force that attracts objects towards each other.")
-}
-else if(message.includes("what is a computer")){
-    speak("A computer is an electronic device that processes information.")
-}
-else if(message.includes("how does the internet work")){
-    speak("The internet is a global network of computers that communicate using standard protocols.")
-}
-else if(message.includes("what is 10 times 10")){
-    speak("10 times 10 is 100.")
-}
-else if(message.includes("what is HTML")){
-    speak("HTML stands for HyperText Markup Language and is used to structure web pages.")
-}
-else if(message.includes("what is CSS")){
-    speak("CSS stands for Cascading Style Sheets and is used to style web pages.")
-}
-else if(message.includes("what is React")){
-    speak("React is a JavaScript library for building user interfaces.")
-}
-else if(message.includes("what is Python")){
-    speak("Python is a popular high-level programming language.")
-}
-else if(message.includes("what is a database")){
-    speak("A database is a structured collection of data.")
-}
-else if(message.includes("who is the richest person")){
-    speak("The richest person can vary, but Elon Musk and Jeff Bezos are often at the top.")
-}
-else if(message.includes("what is blockchain")){
-    speak("Blockchain is a distributed digital ledger used for secure transactions.")
-}
-else if(message.includes("what is cryptocurrency")){
-    speak("Cryptocurrency is a digital or virtual currency secured by cryptography.")
-}
-else if(message.includes("what is bitcoin")){
-    speak("Bitcoin is a decentralized digital currency invented in 2009.")
-}
-else if(message.includes("what is ethereum")){
-    speak("Ethereum is a decentralized blockchain with smart contract functionality.")
-}
-else if(message.includes("what is an NFT")){
-    speak("NFT stands for Non-Fungible Token, a unique digital asset stored on a blockchain.")
-}
-else if(message.includes("what is a smart contract")){
-    speak("A smart contract is a self-executing program that runs on a blockchain.")
-}
-else if(message.includes("who is Mark Zuckerberg")){
-    speak("Mark Zuckerberg is the co-founder and CEO of Facebook, now Meta.")
-}
-else if(message.includes("what is Google")){
-    speak("Google is a search engine and tech company founded in 1998.")
-}
-else if(message.includes("what is YouTube")){
-    speak("YouTube is a video-sharing platform owned by Google.")
-}
-else if(message.includes("what is Java")){
-    speak("Java is a high-level, class-based programming language.")
-}
-else if(message.includes("how many planets are in the solar system")){
-    speak("There are 8 planets in the solar system.")
-}
-else if(message.includes("what is Mars")){
-    speak("Mars is the fourth planet from the Sun, often called the Red Planet.")
-}
-else if(message.includes("what is the Moon")){
-    speak("The Moon is Earth's only natural satellite.")
-}
-else if(message.includes("how far is the Moon")){
-    speak("The Moon is about 384,400 kilometers from Earth.")
-}
-else if(message.includes("how far is the Sun")){
-    speak("The Sun is about 149.6 million kilometers from Earth.")
-}
-else if(message.includes("what is a star")){
-    speak("A star is a luminous ball of gas held together by gravity.")
-}
-else if(message.includes("what is the Milky Way")){
-    speak("The Milky Way is the galaxy that contains our Solar System.")
-}
-else if(message.includes("what is a galaxy")){
-    speak("A galaxy is a system of millions or billions of stars, gas, and dust.")
-}
-else if(message.includes("what is the universe")){
-    speak("The universe includes all of space, time, matter, and energy.")
-}
+searchBtn.addEventListener("click", () => {
+    let query = searchBar.value
+    if (query) {
+        window.open(`https://www.google.com/search?q=${query}`, "_blank")
+    }
+})
 
-else if(message.includes("what can you do")){
-    speak("I can help with information, scheduling, reminders, calculations, and much more")
-}
+searchBar.addEventListener("keyup", (event) => {
+    if (event.key === "Enter") {
+        searchBtn.click()
+    }
+})
 
-else if(message.toLowerCase().includes("hello")){
-    speak("Hello! How can I assist you today?")
-}
+const COMMANDS = {
+    "open youtube": { speak: "opening youtube...", url: "https://youtube.com/" },
+    "open google": { speak: "opening google...", url: "https://google.com/" },
+    "open news": { speak: "opening google news...", url: "https://news.google.com/home?hl=en-IN&ceid=IN:en&gl=IN" },
+    "open amazon": { speak: "opening amazon...", url: "https://www.amazon.in/" },
+    "open google news": { speak: "opening google news...", url: "https://news.google.com/home?hl=en-IN&ceid=IN:en&gl=IN" },
+    "write my home work": { speak: "ok wait...", url: "https://www.deepseek.com/" },
+    "today news": { speak: "ok wait...", url: "https://www.bbc.com/news" },
+    "bbc news": { speak: "ok wait...", url: "https://www.bbc.com/news" },
+    "open bbc news": { speak: "ok wait...", url: "https://www.bbc.com/news" },
+    "times of india news": { speak: "ok wait...", url: "https://timesofindia.indiatimes.com/" },
+    "open time of india news": { speak: "ok wait...", url: "https://timesofindia.indiatimes.com/" },
+    "open flipkart": { speak: "opening flipkart...", url: "https://www.flipkart.com/" },
+    "open walmart": { speak: "opening walmart...", url: "https://www.walmart.com/" },
+    "open facebook": { speak: "opening facebook...", url: "https://facebook.com/" },
+    "open swiggy": { speak: "opening swiggy...", url: "https://www.swiggy.com/" },
+    "open trading view": { speak: "opening tradeview...", url: "https://swingview.in/index.html" },
+    "open telegram": { speak: "opening telegram...", url: "https://web.telegram.org/k/" },
+    "open instagram": { speak: "opening instagram...", url: "https://instagram.com/" },
+    "open math solver": { speak: "opening math solver...", url: "https://math-gpt.org/" },
+    "open deepseek ai": { speak: "opening deepseek ai...", url: "https://www.deepseek.com/" },
+    "solve the maths question": { speak: "wait...", url: "https://brainly.in/" },
+    "maths question solution": { speak: "wait...", url: "https://brainly.in/" },
+    "history": { speak: "open history page...", url: "https://www.wikipedia.org/" },
+    "open bing ai": { speak: "opening bing ai...", url: "https://copilot.microsoft.com/" },
+    "chat gpt": { speak: "opening chat gpt...", url: "https://openai.com/chatgpt/overview/" },
+    "open gemini": { speak: "opening gemini...", url: "https://gemini.google.com/?hl=en-IN" },
+    "open calculator": { speak: "opening calculator..", url: "https://mathsolver.microsoft.com/en/solver?r=bi&ref=bi/" },
+    "open whatsapp": { speak: "opening whatsapp..", url: "https://web.whatsapp.com/" }
+};
 
-else if(message.toLowerCase().includes("hi") || message.toLowerCase().includes("hey")){
-    speak("Hi there! Nice to meet you")
-}
-    else if(message.includes("open youtube")){
-        speak("opening youtube...")
-        window.open("https://youtube.com/","_blank")
+const RESPONSES = [
+    { keywords: ["hello", "hey"], response: "hello sir, what can i help you?" },
+    { keywords: ["who are you", "what is your name"], response: "i am lucas, a virtual assistant created by nandha" },
+    { keywords: ["who created you", "developed by"], response: "i was developed by nandha kumar to assist you" },
+    { keywords: ["how are you"], response: "I'm doing great, thank you!" },
+    { keywords: ["what can you do"], response: "I can answer questions, tell jokes, and assist with tasks." },
+    { keywords: ["tell me a joke"], response: "Why don’t scientists trust atoms? Because they make up everything!" },
+    { keywords: ["what is ai"], response: "AI stands for Artificial Intelligence." },
+    { keywords: ["what is javascript"], response: "JavaScript is a programming language used to create dynamic website content." },
+    { keywords: ["who is elon musk"], response: "Elon Musk is a tech entrepreneur known for Tesla, SpaceX, and more." },
+    { keywords: ["fun fact"], response: "Octopuses have three hearts!" },
+    { keywords: ["capital of france"], response: "The capital of France is Paris." },
+    { keywords: ["tallest mountain"], response: "Mount Everest is the tallest mountain above sea level." },
+    { keywords: ["speed of light"], response: "The speed of light is approximately 299,792 kilometers per second." },
+    { keywords: ["2 plus 2"], response: "2 plus 2 is 4." },
+    { keywords: ["continents"], response: "There are 7 continents." },
+    { keywords: ["what is html"], response: "HTML stands for HyperText Markup Language and is used to structure web pages." },
+    { keywords: ["what is css"], response: "CSS stands for Cascading Style Sheets and is used to style web pages." },
+    { keywords: ["what is react"], response: "React is a JavaScript library for building user interfaces." },
+    { keywords: ["what is python"], response: "Python is a popular high-level programming language." },
+    { keywords: ["what is a database"], response: "A database is a structured collection of data." },
+    { keywords: ["blockchain"], response: "Blockchain is a distributed digital ledger used for secure transactions." },
+    { keywords: ["cryptocurrency"], response: "Cryptocurrency is a digital or virtual currency secured by cryptography." },
+    { keywords: ["bitcoin"], response: "Bitcoin is a decentralized digital currency invented in 2009." },
+    { keywords: ["ethereum"], response: "Ethereum is a decentralized blockchain with smart contract functionality." },
+    { keywords: ["nft"], response: "NFT stands for Non-Fungible Token, a unique digital asset stored on a blockchain." },
+    { keywords: ["smart contract"], response: "A smart contract is a self-executing program that runs on a blockchain." },
+    { keywords: ["mark zuckerberg"], response: "Mark Zuckerberg is the co-founder and CEO of Meta." },
+    { keywords: ["what is google"], response: "Google is a search engine and tech company founded in 1998." },
+    { keywords: ["what is youtube"], response: "YouTube is a video-sharing platform owned by Google." },
+    { keywords: ["java"], response: "Java is a high-level, class-based programming language." },
+    { keywords: ["planets"], response: "There are 8 planets in the solar system." },
+    { keywords: ["mars"], response: "Mars is the fourth planet from the Sun, often called the Red Planet." },
+    { keywords: ["moon"], response: "The Moon is Earth's only natural satellite." },
+    { keywords: ["how far is the moon"], response: "The Moon is about 384,400 kilometers from Earth." },
+    { keywords: ["how far is the sun"], response: "The Sun is about 149.6 million kilometers from Earth." },
+    { keywords: ["star"], response: "A star is a luminous ball of gas held together by gravity." },
+    { keywords: ["milky way"], response: "The Milky Way is the galaxy that contains our Solar System." },
+    { keywords: ["galaxy"], response: "A galaxy is a system of millions or billions of stars, gas, and dust." },
+    { keywords: ["universe"], response: "The universe includes all of space, time, matter, and energy." },
+    { keywords: ["gravity"], response: "Gravity is the force that attracts objects towards each other." },
+    { keywords: ["photosynthesis"], response: "Photosynthesis is the process by which plants make food using sunlight." },
+    { keywords: ["computer"], response: "A computer is an electronic device that processes information." },
+    { keywords: ["internet"], response: "The internet is a global network of computers that communicate using standard protocols." }
+];
+
+function takeCommand(message) {
+    voice.style.display = "none"
+    btn.style.display = "flex"
+    status.innerText = "Processing..."
+
+    setTimeout(() => {
+        status.innerText = "Ready to help"
+    }, 2000)
+
+    // Check for direct website commands
+    for (const [command, data] of Object.entries(COMMANDS)) {
+        if (message.includes(command)) {
+            speak(data.speak);
+            window.open(data.url, "_blank");
+            return;
+        }
     }
-    else if(message.includes("open google")){
-        speak("opening google...")
-        window.open("https://google.com/","_blank")
+
+    // Check for common responses
+    for (const item of RESPONSES) {
+        if (item.keywords.some(keyword => message.includes(keyword))) {
+            speak(item.response);
+            return;
+        }
     }
-    else if(message.includes("open news")){
-        speak("opening  google news...")
-        window.open("https://news.google.com/home?hl=en-IN&ceid=IN:en&gl=IN","_blank")
+
+    // Special handlers
+    if (message.includes("time")) {
+        let time = new Date().toLocaleString(undefined, { hour: "numeric", minute: "numeric" })
+        speak(time)
     }
-    else if(message.includes("open amazon")){
-        speak("opening amazon...")
-        window.open("https://www.amazon.in/","_blank")
-    }
-    else if(message.includes("open google news")){
-        speak("opening google news...")
-        window.open("https://news.google.com/home?hl=en-IN&ceid=IN:en&gl=IN","_blank")
-    }
-    else if(message.includes("write my home work")){
-        speak("ok wait...")
-        window.open("https://www.deepseek.com/","_blank")
-    }
-    else if(message.includes("today news")){
-        speak("ok wait...")
-        window.open("https://www.bbc.com/news","_blank")
-    }
-    else if(message.includes("bbc news")){
-        speak("ok wait...")
-        window.open("https://www.bbc.com/news","_blank")
-    }
-    else if(message.includes("open bbc news")){
-        speak("ok wait...")
-        window.open("https://www.bbc.com/news","_blank")
-    }
-    else if(message.includes("times of india news")){
-        speak("ok wait...")
-        window.open("https://timesofindia.indiatimes.com/","_blank") 
-    }
-    else if(message.includes("open time of india news")){
-        speak("ok wait...")
-        window.open("https://timesofindia.indiatimes.com/","_blank")            
-    }
-    else if(message.includes("open flipkart")){
-        speak("opening flipkart...")
-        window.open("https://www.flipkart.com/","_blank")
-    }
-    else if(message.includes("open walmart")){
-        speak("opening walmart...")
-        window.open("https://www.walmart.com/","_blank")          
-    }
-    else if(message.includes("open facebook")){
-        speak("opening facebook...")
-        window.open("https://facebook.com/","_blank")
-    }
-    else if(message.includes("open swiggy")){
-        speak("opening swiggy...")
-        window.open("https://www.swiggy.com/","_blank")
-    }
-    else if(message.includes("open trading view")){
-        speak("opening tradeview...")
-        window.open("https://swingview.in/index.html","_blank")
-    }
-    else if(message.includes("open telegram")){
-        speak("opening telegram...")
-        window.open("https://web.telegram.org/k/","_blank")
-    }
-    else if(message.includes("open instagram")){
-        speak("opening instagram...")
-        window.open("https://instagram.com/","_blank")
-    }
-    else if(message.includes("open math solver")){
-        speak("opening math solver...")
-        window.open("https://math-gpt.org/","_blank")
-    }
-    else if(message.includes("open deepseek ai")){
-        speak("opening deepseek ai...")
-        window.open("https://www.deepseek.com/","_blank")
-    }
-    else if(message.includes("solve the maths question")){
-        speak("wait...")
-        window.open("https://brainly.in/","_blank")
-    }
-    else if(message.includes("maths question solution")){
-        speak("wait...")
-        window.open("https://brainly.in/","_blank")
-    }
-    else if(message.includes("....history")){
-        speak("open history page...")
-        window.open("https://www.wikipedia.org/","_blank")
-    }
-    else if(message.includes("open bing ai")){
-        speak("opening bing ai...")
-        window.open("https://copilot.microsoft.com/","_blank")
-    
-    }
-    else if(message.includes("chat gpt")){
-        speak("opening chat gpt...")
-        window.open("https://openai.com/chatgpt/overview/","_blank")
-    }
-    else if(message.includes("open gemini")){
-        speak("opening gemini...")
-        window.open("https://gemini.google.com/?hl=en-IN","_blank")    
-    }
-    else if(message.includes("open calculator")){
-        speak("opening calculator..")
-        window.open("https://mathsolver.microsoft.com/en/solver?r=bi&ref=bi/")
-    }
-    else if(message.includes("open whatsapp")){
-        speak("opening whatsapp..")
-        window.open("https://web.whatsapp.com/")
-    }
-    else if(message.includes("time")){
-      let time=new Date().toLocaleString(undefined,{hour:"numeric",minute:"numeric"})
-      speak(time)
-    }
-    else if(message.includes("date")){
-        let date=new Date().toLocaleString(undefined,{day:"numeric",month:"short"})
+    else if (message.includes("date")) {
+        let date = new Date().toLocaleString(undefined, { day: "numeric", month: "short" })
         speak(date)
-      }
-    else{
-        let finalText="this is what i found on internet regarding" + message.replace("lucas","") || message.replace("shifra","")
-        speak(finalText)
-        window.open(`https://www.google.com/search?q=${message.replace("lucas","")}`,"_blank")
     }
-}   
+    else {
+        let finalText = "this is what i found on internet regarding " + message.replace("lucas", "")
+        speak(finalText)
+        window.open(`https://www.google.com/search?q=${message.replace("lucas", "")}`, "_blank")
+    }
+}
